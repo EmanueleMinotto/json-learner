@@ -3,6 +3,7 @@ import { execa } from 'execa'
 import * as fs from 'node:fs/promises'
 import * as path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import type { JSONSchema7 } from './types.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(__dirname, '..')
@@ -26,7 +27,7 @@ describe('CLI — schema generation', () => {
     const { stdout } = await execa('node', [CLI], {
       input: '{"name":"Alice","age":30}',
     })
-    const schema = JSON.parse(stdout)
+    const schema = JSON.parse(stdout) as JSONSchema7
     expect(schema.type).toBe('object')
     expect(schema.properties?.['name']?.type).toBe('string')
     expect(schema.properties?.['age']?.type).toBe('integer')
@@ -34,7 +35,7 @@ describe('CLI — schema generation', () => {
 
   it('infers schema from file', async () => {
     const { stdout } = await execa('node', [CLI, VALID_USER])
-    const schema = JSON.parse(stdout)
+    const schema = JSON.parse(stdout) as JSONSchema7
     expect(schema.type).toBe('object')
     expect(schema.required).toContain('name')
     expect(schema.required).toContain('age')
@@ -54,7 +55,7 @@ describe('CLI — schema generation', () => {
       input: '{"x":1}',
     })
     const content = await fs.readFile(outFile, 'utf8')
-    const schema = JSON.parse(content)
+    const schema = JSON.parse(content) as JSONSchema7
     expect(schema.type).toBe('object')
   })
 })
@@ -62,14 +63,14 @@ describe('CLI — schema generation', () => {
 describe('CLI — schema refinement', () => {
   it('merge makes missing field optional', async () => {
     const { stdout } = await execa('node', [CLI, '--schema', SCHEMA, NO_AGE])
-    const schema = JSON.parse(stdout)
+    const schema = JSON.parse(stdout) as JSONSchema7
     expect(schema.required).toContain('name')
     expect(schema.required).not.toContain('age')
   })
 
   it('merge keeps required when field is always present', async () => {
     const { stdout } = await execa('node', [CLI, '--schema', SCHEMA, VALID_USER])
-    const schema = JSON.parse(stdout)
+    const schema = JSON.parse(stdout) as JSONSchema7
     expect(schema.required).toContain('name')
     expect(schema.required).toContain('age')
   })
@@ -146,7 +147,7 @@ describe('CLI — moderate mode', () => {
     const lines = result.stdout.split('\n').filter(Boolean)
     // Last line should be the updated schema (or the only output if no violations)
     const schemaLine = lines[lines.length - 1]
-    const schema = JSON.parse(schemaLine!)
+    const schema = JSON.parse(schemaLine!) as JSONSchema7
     expect(schema.type).toBe('object')
   })
 
@@ -164,7 +165,7 @@ describe('CLI — moderate mode', () => {
       input: '{"name":"Alice"}',
     })
     const content = await fs.readFile(outFile, 'utf8')
-    const schema = JSON.parse(content)
+    const schema = JSON.parse(content) as JSONSchema7
     expect(schema.type).toBe('object')
   })
 })

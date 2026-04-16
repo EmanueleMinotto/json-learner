@@ -53,7 +53,7 @@ program
     }
 
     if (opts.strict) {
-      await runStrict(existingSchema!, inputRecords)
+      runStrict(existingSchema!, inputRecords)
       return
     }
 
@@ -83,10 +83,10 @@ program
     }
   })
 
-async function runStrict(
+function runStrict(
   schema: JSONSchema7,
   records: Array<{ source: string; data: unknown }>,
-): Promise<void> {
+): void {
   let hasViolations = false
 
   for (const { source, data } of records) {

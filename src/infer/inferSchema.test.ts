@@ -45,8 +45,9 @@ describe('inferSchema', () => {
       { id: 2, name: 'b' },
     ])
     expect(schema.type).toBe('array')
-    expect(schema.items?.['type']).toBe('object')
-    expect(schema.items?.['properties']?.['id']).toEqual({ type: 'integer' })
+    const items = schema.items as import('../types.js').JSONSchema7
+    expect(items.type).toBe('object')
+    expect(items.properties?.['id']).toEqual({ type: 'integer' })
   })
 })
 
