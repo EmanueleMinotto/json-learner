@@ -1,0 +1,63 @@
+{
+  "name": "json-learner",
+  "version": "0.1.0",
+  "description": "Infer and merge JSON Schemas (draft-07) from JSON data — like Python's genson, for Node.js",
+  "type": "module",
+  "bin": {
+    "json-learner": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsc -p tsconfig.build.json --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint src --ext .ts",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@adobe/jsonschema2md": "^7.0.0",
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "commander": "^12.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@vitest/coverage-v8": "^1.6.0",
+    "execa": "^9.3.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.6.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "files": [
+    "dist/",
+    "README.md"
+  ],
+  "keywords": [
+    "json",
+    "schema",
+    "inference",
+    "jsonschema",
+    "validation",
+    "linter",
+    "genson"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/EmanueleMinotto/json-learner.git"
+  },
+  "bugs": {
+    "url": "https://github.com/EmanueleMinotto/json-learner/issues"
+  },
+  "homepage": "https://github.com/EmanueleMinotto/json-learner#readme"
+}

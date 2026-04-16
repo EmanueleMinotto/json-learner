@@ -1,0 +1,6 @@
+export { inferSchema, inferFromMany } from './infer/inferSchema.js'
+export { mergeSchemas, mergeSchemasMany } from './infer/mergeSchemas.js'
+export { SchemaNode } from './infer/SchemaNode.js'
+export { validate } from './validate/validator.js'
+export type { Violation, ValidationResult } from './validate/types.js'
+export type { JSONSchema7, JSONSchemaType } from './types.js'
